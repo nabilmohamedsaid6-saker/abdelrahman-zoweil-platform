@@ -1,0 +1,37 @@
+services:
+  lms-app:
+    build: .
+    container_name: albahlas_lms
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /var/data
+    ports:
+      - "8000:8000"
+    volumes:
+      - lms_data:/var/data
+    # فك التعليق عن السطرين دول عند تفعيل خدمة db (PostgreSQL) بالأسفل:
+    # depends_on:
+    #   - db
+
+  # =====================================================================
+  # خيار التوسع المستقبلي (500+ طالب متزامن):
+  # لتفعيله: فك التعليق عن قسم db بالأسفل، وأضف في ملف .env:
+  # DATABASE_URL="postgresql://albahlas:StrongDbPass2026@db:5432/albahlas_lms"
+  # UVICORN_WORKERS=4
+  # =====================================================================
+  # db:
+  #   image: postgres:16-alpine
+  #   container_name: albahlas_postgres
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_USER: albahlas
+  #     POSTGRES_PASSWORD: StrongDbPass2026
+  #     POSTGRES_DB: albahlas_lms
+  #   volumes:
+  #     - pg_data:/var/lib/postgresql/data
+
+volumes:
+  lms_data:
+  # pg_data:

@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أستاذ عبد الرحمن زويل التعليمية - الكيمياء</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* تحسين وضوح الخط والتباين في الوضعين النهاري والليلي */
+        :root, [data-theme="light"] {
+            --text-primary: #0f172a !important;
+            --text-secondary: #1e293b !important;
+            --text-muted: #475569 !important;
+        }
+        [data-theme="dark"] {
+            --text-primary: #f8fafc !important;
+            --text-secondary: #e2e8f0 !important;
+            --text-muted: #cbd5e1 !important;
+        }
+        body, input, select, textarea, button, .tab, .card, p, span, label, td, th {
+            font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, sans-serif !important;
+            font-weight: 600;
+            text-rendering: optimizeLegibility;
+        }
+        h1, h2, h3, h4, h5, b, strong, .hero-name, .profile-value, .btn {
+            font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, sans-serif !important;
+            font-weight: 700 !important;
+        }
+
+        /* ==========================================================================
+           متغيرات الهوية البصرية (تتحكم في نصفي الصفحة: النهاري والليلي)
+           ========================================================================== */
+        :root {
+            --brand-primary: #064e3b;
+            --brand-primary-hover: #047857;
+            --brand-accent: #0d9488;
+            --brand-soft: #ecfdf5;
+            --brand-soft-border: #a7f3d0;
+            /* ألوان النصف الأيمن (الدخول والتسجيل) - الوضع النهاري */
+            --bg-auth: #ffffff;
+            --bg-card: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --bg-input: #ffffff;
+
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+
+            --border-subtle: #e2e8f0;
+            --border-input: #cbd5e1;
+
+            /* ألوان النصف الأيسر (البطاقة التعريفية) - الوضع النهاري */
+            --side-bg:
+                radial-gradient(circle at 22% 18%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 82%, rgba(6, 78, 59, 0.08) 0%, transparent 55%),
+                #f2f7f5;
+            --showcase-card-bg: rgba(255, 255, 255, 0.92);
+            --showcase-card-border: #d5e6df;
+            --showcase-card-shadow: 0 20px 44px -12px rgba(6, 78, 59, 0.1);
+            --showcase-logo-bg: #064e3b;
+            --showcase-logo-color: #ffffff;
+            --showcase-logo-shadow: 0 8px 20px -4px rgba(6, 78, 59, 0.25);
+            --showcase-title-color: #0f172a;
+            --showcase-desc-color: #475569;
+            --showcase-divider-color: #e2e8f0;
+            --showcase-icon-bg: #ecfdf5;
+            --showcase-icon-border: #a7f3d0;
+            --showcase-icon-color: #064e3b;
+            --showcase-feat-title: #0f172a;
+            --showcase-feat-desc: #475569;
+
+            /* ألوان التنبيهات */
+            --success: #059669;
+            --success-hover: #047857;
+            --success-bg: #ecfdf5;
+            --success-text: #065f46;
+
+            --warning: #b45309;
+            --warning-hover: #92400e;
+
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+
+            --radius-lg: 12px;
+            --radius-md: 8px;
+        }
+
+        [data-theme="dark"] {
+            --brand-primary: #10b981;
+            --brand-primary-hover: #059669;
+            --brand-accent: #2dd4bf;
+            --brand-soft: rgba(16, 185, 129, 0.12);
+            --brand-soft-border: rgba(16, 185, 129, 0.28);
+
+            /* ألوان النصف الأيمن (الدخول والتسجيل) - الوضع الليلي */
+            --bg-auth: #0e1418;
+            --bg-card: #131b20;
+            --bg-subtle: #182228;
+            --bg-input: #131b20;
+
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+
+            --border-subtle: #1e2932;
+            --border-input: #2c3b47;
+
+            /* ألوان النصف الأيسر (البطاقة التعريفية) - الوضع الليلي */
+            --side-bg:
+                radial-gradient(circle at 22% 18%, rgba(52, 211, 153, 0.14) 0%, transparent 50%),
+                radial-gradient(circle at 80% 82%, rgba(6, 78, 59, 0.25) 0%, transparent 55%),
+                #0b1416;
+            --showcase-card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.025) 100%);
+            --showcase-card-border: rgba(255, 255, 255, 0.11);
+            --showcase-card-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45);
+            --showcase-logo-bg: #4ade80;
+            --showcase-logo-color: #ffffff;
+            --showcase-logo-shadow: 0 8px 20px -4px rgba(74, 222, 128, 0.35);
+            --showcase-title-color: #ffffff;
+            --showcase-desc-color: #cbd5e1;
+            --showcase-divider-color: rgba(255, 255, 255, 0.1);
+            --showcase-icon-bg: rgba(52, 211, 153, 0.12);
+            --showcase-icon-border: rgba(52, 211, 153, 0.24);
+            --showcase-icon-color: #34d399;
+            --showcase-feat-title: #ffffff;
+            --showcase-feat-desc: #94a3b8;
+
+            /* ألوان التنبيهات */
+            --success: #10b981;
+            --success-hover: #059669;
+            --success-bg: rgba(16, 185, 129, 0.14);
+            --success-text: #6ee7b7;
+
+            --warning: #d97706;
+            --warning-hover: #b45309;
+
+            --danger: #f87171;
+            --danger-bg: rgba(220, 38, 38, 0.14);
+            --danger-border: rgba(248, 113, 113, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans Arabic', 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-auth);
+            color: var(--text-primary);
+            margin: 0;
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        /* التخطيط المقسّم 50 / 50 */
+        .split-shell {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           1. الجزء الأيمن: منطقة تسجيل الدخول وإنشاء الحساب
+           ========================================================================== */
+        .auth-pane {
+            background-color: var(--bg-auth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 28px 40px;
+            border-left: 1px solid var(--border-subtle);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .auth-topbar {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-identity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--brand-primary);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .brand-badge {
+            color: #06281e;
+        }
+
+        .brand-title-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.25;
+        }
+
+        .brand-caption {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .theme-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+            padding: 7px 12px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .theme-btn:hover {
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            border-color: var(--border-input);
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+            margin: 32px auto;
+        }
+
+        .auth-switcher {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg-subtle);
+            padding: 4px;
+            border-radius: 9px;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 24px;
+        }
+
+        .switcher-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .switcher-tab.active {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-weight: 700;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+        }
+
+        .form-header {
+            margin-bottom: 20px;
+        }
+
+        .form-header h2 {
+            margin: 0 0 4px;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .form-header p {
+            margin: 0;
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        .status-msg {
+            display: none;
+            padding: 11px 13px;
+            border-radius: var(--radius-md);
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .status-msg.error {
+            display: block;
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+
+        .status-msg.success {
+            display: block;
+            background: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid var(--brand-soft-border);
+        }
+
+        .field-group {
+            margin-bottom: 15px;
+        }
+
+        .field-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 13.5px;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        .label-sub {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-left: 42px;
+        }
+
+        .toggle-pass-btn {
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .toggle-pass-btn:hover {
+            color: var(--text-primary);
+            background: var(--bg-subtle);
+        }
+
+        input, select {
+            width: 100%;
+            height: 44px;
+            padding: 0 13px;
+            background: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-input);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 14.5px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.8;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px var(--brand-soft);
+        }
+
+        .forgot-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 6px;
+        }
+
+        .forgot-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--brand-primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* صندوق استعادة كلمة السر */
+        .reset-panel {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin: 12px 0 16px;
+        }
+
+        .reset-panel-title {
+            margin: 0 0 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .choice-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .btn-choice {
+            padding: 8px 10px;
+            border-radius: 7px;
+            border: 1px solid var(--border-input);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-choice.active {
+            background: var(--brand-primary);
+            color: #ffffff;
+            border-color: var(--brand-primary);
+        }
+
+        [data-theme="dark"] .btn-choice.active {
+            color: #06281e;
+        }
+
+        #rememberPassForm input,
+        #forgotPassForm input {
+            margin-bottom: 8px;
+            height: 40px;
+            font-size: 13.5px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .btn {
+            background: var(--brand-primary);
+            color: #ffffff;
+            border: none;
+            height: 46px;
+            padding: 0 18px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            width: 100%;
+            font-size: 15px;
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.15s ease;
+        }
+
+        [data-theme="dark"] .btn {
+            color: #06281e;
+        }
+
+        .btn:hover {
+            background: var(--brand-primary-hover);
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-sm {
+            height: 38px;
+            font-size: 13.5px;
+            margin-top: 2px;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: var(--success-hover);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: #ffffff !important;
+        }
+
+        .btn-warning:hover {
+            background: var(--warning-hover);
+        }
+
+        .auth-footer {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* ==========================================================================
+           2. الجزء الأيسر: البطاقة التعريفية (خاضعة للوضع الليلي والنهاري)
+           ========================================================================== */
+        .side-pane {
+            background: var(--side-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            transition: background 0.2s ease;
+        }
+
+        .showcase-card {
+            width: 100%;
+            max-width: 470px;
+            background: var(--showcase-card-bg);
+            border: 1px solid var(--showcase-card-border);
+            border-radius: 22px;
+            padding: 36px 32px;
+            box-shadow: var(--showcase-card-shadow);
+            backdrop-filter: blur(12px);
+            transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .showcase-logo-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 13px;
+            background: var(--showcase-logo-bg);
+            color: var(--showcase-logo-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+            box-shadow: var(--showcase-logo-shadow);
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .showcase-title {
+            margin: 0 0 12px;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--showcase-title-color);
+            line-height: 1.35;
+            transition: color 0.2s ease;
+        }
+
+        .showcase-desc {
+            margin: 0;
+            font-size: 14.5px;
+            color: var(--showcase-desc-color);
+            line-height: 1.75;
+            transition: color 0.2s ease;
+        }
+
+        .showcase-divider {
+            border: 0;
+            border-top: 1px solid var(--showcase-divider-color);
+            margin: 26px 0;
+            transition: border-color 0.2s ease;
+        }
+
+        .showcase-features {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .showcase-feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .showcase-feat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--showcase-icon-bg);
+            border: 1px solid var(--showcase-icon-border);
+            color: var(--showcase-icon-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .showcase-feat-text strong {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--showcase-feat-title);
+            margin-bottom: 3px;
+            transition: color 0.2s ease;
+        }
+
+        .showcase-feat-text span {
+            display: block;
+            font-size: 13px;
+            color: var(--showcase-feat-desc);
+            line-height: 1.65;
+            transition: color 0.2s ease;
+        }
+
+        /* التجاوب مع الشاشات المتوسطة والصغيرة */
+        @media (max-width: 960px) {
+            .split-shell {
+                grid-template-columns: 1fr;
+            }
+            .auth-pane {
+                border-left: none;
+                border-bottom: 1px solid var(--border-subtle);
+                padding: 22px 20px;
+            }
+            .side-pane {
+                padding: 28px 20px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .field-grid-2,
+            .choice-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .choice-row {
+                gap: 8px;
+            }
+            .showcase-card {
+                padding: 26px 20px;
+            }
+            .showcase-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="split-shell">
+        <!-- ======================================================================
+             الجزء الأول (اليمين): تسجيل الدخول وإنشاء الحساب
+             ====================================================================== -->
+        <section class="auth-pane" aria-label="بوابة الدخول والتسجيل">
+            <header class="auth-topbar">
+                <div class="brand-identity">
+                    <div class="brand-badge" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 3h6"/>
+                            <path d="M10 9h4"/>
+                            <path d="M10 3v6l-4 8a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-8V3"/>
+                        </svg>
+                    </div>
+                    <div class="brand-title-group">
+                        <span class="brand-title">منصة أستاذ عبد الرحمن زويل</span>
+                        <span class="brand-caption">الكيمياء • المرحلة الثانوية</span>
+                    </div>
+                </div>
+
+                <button type="button" id="themeToggleBtn" class="theme-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                    <span>الوضع الليلي</span>
+                </button>
+            </header>
+
+            <main class="auth-container">
+                <div class="auth-switcher" role="tablist">
+                    <button type="button" id="tabLoginBtn" class="switcher-tab active" role="tab" aria-selected="true" onclick="toggleAuth('login')">تسجيل الدخول</button>
+                    <button type="button" id="tabRegisterBtn" class="switcher-tab" role="tab" aria-selected="false" onclick="toggleAuth('register')">حساب طالب جديد</button>
+                </div>
+
+                <div id="statusBox" class="status-msg" role="alert"></div>
+
+                <!-- نموذج تسجيل الدخول -->
+                <div id="loginBox" style="display: block;">
+                    <div class="form-header">
+                        <h2>تسجيل الدخول</h2>
+                        <p>أدخل رقم هاتفك المسجل والرقم السري للوصول إلى محاضراتك.</p>
+                    </div>
+
+                    <form onsubmit="event.preventDefault(); unifiedLogin();">
+                        <div class="field-group">
+                            <label for="lPhone">رقم الهاتف <span class="label-sub">(أو اسم المستخدم للإدارة)</span></label>
+                            <input type="tel" id="lPhone" aria-label="رقم الهاتف أو اسم المستخدم" placeholder="010xxxxxxxx" autocomplete="username" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="lCode">الرقم السري</label>
+                            <div class="password-wrap">
+                                <input type="password" id="lCode" aria-label="الرقم السري" placeholder="أدخل الرقم السري" autocomplete="current-password" required>
+                                <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('lCode', this)" title="إظهار / إخفاء" aria-label="إظهار أو إخفاء كلمة المرور">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="forgot-row">
+                                <a href="#" class="forgot-link" onclick="event.preventDefault(); toggleResetPanel();">نسيت كلمة السر؟</a>
+                            </div>
+                        </div>
+
+                        <!-- صندوق استعادة / تغيير كلمة السر -->
+                        <div id="resetPanel" class="reset-panel hidden">
+                            <p class="reset-panel-title">هل تتذكر كلمة السر القديمة؟</p>
+                            <div class="choice-row">
+                                <button type="button" id="btnChoiceRemember" class="btn-choice" onclick="selectResetMode('remember')">نعم، أتذكرها</button>
+                                <button type="button" id="btnChoiceForgot" class="btn-choice" onclick="selectResetMode('forgot')">لا، نسيتها</button>
+                            </div>
+
+                            <!-- المسار الأول: فاكر كلمة السر القديمة -->
+                            <div id="rememberPassForm" class="hidden">
+                                <input type="tel" id="cpPhone" placeholder="رقم هاتفك المسجل (010xxxxxxxx)" maxlength="11">
+                                <input type="password" id="cpOldCode" placeholder="كلمة السر القديمة">
+                                <input type="password" id="cpNewCode" placeholder="كلمة السر الجديدة (6 أحرف أو أرقام على الأقل)">
+                                <button type="button" id="btnDirectChange" class="btn btn-success btn-sm" onclick="submitDirectChange()">تغيير كلمة السر</button>
+                            </div>
+
+                            <!-- المسار الثاني: مش فاكر كلمة السر -> إرسال للأدمن -->
+                            <div id="forgotPassForm" class="hidden">
+                                <p style="font-size: 12.5px; color: var(--text-secondary); margin: 0 0 8px;">أدخل رقم هاتفك المسجل لإرسال طلب تعيين كلمة سر جديدة للإدارة:</p>
+                                <input type="tel" id="fpPhone" placeholder="رقم هاتفك المسجل (010xxxxxxxx)" maxlength="11">
+                                <button type="button" id="btnSendAdminReset" class="btn btn-warning btn-sm" onclick="submitForgotToAdmin()">إرسال طلب للإدارة</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="loginSubmitBtn" class="btn">دخول المنصة</button>
+                    </form>
+                </div>
+
+                <!-- نموذج إنشاء حساب طالب جديد -->
+                <div id="registerBox" style="display: none;">
+                    <div class="form-header">
+                        <h2>إنشاء حساب طالب جديد</h2>
+                        <p>سجّل بياناتك بدقة لربط حسابك بصفك الدراسي وتفعيله.</p>
+                    </div>
+
+                    <form onsubmit="event.preventDefault(); register();">
+                        <div class="field-group">
+                            <label for="rName">الاسم الرباعي</label>
+                            <input type="text" id="rName" aria-label="الاسم الرباعي" placeholder="اكتب اسمك الرباعي كاملاً" required>
+                        </div>
+
+                        <div class="field-grid-2">
+                            <div class="field-group">
+                                <label for="rPhone">رقم هاتفك</label>
+                                <input type="tel" id="rPhone" aria-label="رقم هاتفك" placeholder="010xxxxxxxx" maxlength="11" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="rParent">رقم ولي الأمر</label>
+                                <input type="tel" id="rParent" aria-label="رقم ولي الأمر" placeholder="010xxxxxxxx" maxlength="11">
+                            </div>
+                        </div>
+
+                       <div class="field-group">
+                            <label for="rCode">أنشئ رقماً سرياً</label>
+                            <div class="password-wrap">
+                                <input type="password" id="rCode" aria-label="أنشئ رقماً سرياً" placeholder="6 أحرف أو أرقام على الأقل" minlength="6" required>
+                                <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('rCode', this)" title="إظهار / إخفاء" aria-label="إظهار أو إخفاء كلمة المرور">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="field-grid-2">
+                            <div class="field-group">
+                                <label for="rGrade">الصف الدراسي</label>
+                                <select id="rGrade" aria-label="الصف الدراسي">
+                                    <option value="10">الصف الأول الثانوي</option>
+                                    <option value="11">الصف الثاني الثانوي</option>
+                                    <option value="12" selected>الصف الثالث الثانوي</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label for="rType">نوع الاشتراك</label>
+                                <select id="rType" aria-label="نوع الاشتراك">
+                                    <option value="center">طالب سنتر</option>
+                                    <option value="online">طالب أونلاين</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="rEmail">البريد الإلكتروني <span class="label-sub">(اختياري)</span></label>
+                            <input type="email" id="rEmail" aria-label="البريد الإلكتروني" placeholder="name@example.com">
+                        </div>
+
+                        <button type="submit" id="regSubmitBtn" class="btn btn-success">تسجيل الحساب</button>
+                    </form>
+                </div>
+            </main>
+
+            <footer class="auth-footer">جميع الحقوق محفوظة &copy; منصة أستاذ عبد الرحمن زويل التعليمية</footer>
+        </section>
+
+        <!-- ======================================================================
+             الجزء الثاني (اليسار): البطاقة التعريفية (خاضعة للوضع الليلي والنهاري)
+             ====================================================================== -->
+        <aside class="side-pane" aria-label="نبذة عن المنصة">
+            <div class="showcase-card">
+                <div class="showcase-logo-box" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+
+                <h1 class="showcase-title">منصة أستاذ عبد الرحمن زويل</h1>
+
+                <p class="showcase-desc">
+                    نظام تعليمي متكامل لطلاب المرحلة الثانوية في مادة الكيمياء، مصمم لمتابعة مستواك خطوة بخطوة من الشرح وحتى المراجعة النهائية.
+                </p>
+
+                <hr class="showcase-divider">
+
+                <div class="showcase-features">
+                    <div class="showcase-feature-item">
+                        <div class="showcase-feat-icon" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                <polygon points="10 8 16 12 10 16 10 8"/>
+                            </svg>
+                        </div>
+                        <div class="showcase-feat-text">
+                            <strong>محاضرات ومذكرات منظمة</strong>
+                            <span>شرح مفصل مقسم حسب الأبواب والوحدات مع ملفات PDF وملخصات قابلة للتحميل.</span>
+                        </div>
+                    </div>
+
+                    <div class="showcase-feature-item">
+                        <div class="showcase-feat-icon" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 11l3 3L22 4"/>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                            </svg>
+                        </div>
+                        <div class="showcase-feat-text">
+                            <strong>اختبارات موقوتة وتصحيح فوري</strong>
+                            <span>تقييم دوري بنظام الامتحانات الحديثة مع شرح الإجابة الصحيحة وسجل تلقائي للأخطاء.</span>
+                        </div>
+                    </div>
+
+                    <div class="showcase-feature-item">
+                        <div class="showcase-feat-icon" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                <path d="M8 16v-3"/>
+                                <path d="M12 16V8"/>
+                                <path d="M16 16v-5"/>
+                            </svg>
+                        </div>
+                        <div class="showcase-feat-text">
+                            <strong>قياس دقيق لنسبة الإتقان</strong>
+                            <span>لوحة متابعة تعرض نسبة إنجازك في المحاضرات ومستوى إتقانك لكل وحدة دراسية.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        const MOON_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>الوضع الليلي</span>';
+        const SUN_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>الوضع النهاري</span>';
+        const EYE_OPEN_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+        const EYE_OFF_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>';
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            let btn = document.getElementById('themeToggleBtn');
+            if (btn) btn.innerHTML = theme === 'dark' ? SUN_ICON_SVG : MOON_ICON_SVG;
+        }
+
+        function initTheme() {
+            applyTheme(localStorage.getItem('albahlas_theme') || 'light');
+        }
+
+        function toggleTheme() {
+            let current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            let next = current === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('albahlas_theme', next);
+            applyTheme(next);
+        }
+
+        initTheme();
+
+        window.onload = async () => {
+            const adminTok = localStorage.getItem("albahlas_admin_token");
+            if (adminTok) {
+                try {
+                    const res = await fetch("/auth/admin-portal-redirect", {
+                        headers: { "Authorization": `Bearer ${adminTok}` }
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.redirect_url) {
+                            window.location.href = data.redirect_url;
+                            return;
+                        }
+                    }
+                    localStorage.removeItem("albahlas_admin_token");
+                } catch (_) {}
+            }
+            if (localStorage.getItem("albahlas_token") && localStorage.getItem("albahlas_user")) {
+                window.location.href = "/student";
+            }
+        };
+
+        function togglePasswordVisibility(inputId, btn) {
+            let inp = document.getElementById(inputId);
+            if (!inp) return;
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                btn.innerHTML = EYE_OFF_SVG;
+            } else {
+                inp.type = 'password';
+                btn.innerHTML = EYE_OPEN_SVG;
+            }
+        }
+
+        function showStatus(msg, type = 'error') {
+            let box = document.getElementById('statusBox');
+            box.innerText = msg;
+            box.className = `status-msg ${type}`;
+        }
+
+        function clearStatus() {
+            let box = document.getElementById('statusBox');
+            box.className = 'status-msg';
+            box.innerText = '';
+        }
+
+        function toggleAuth(showMode) {
+            clearStatus();
+            let isReg = showMode === 'register';
+            document.getElementById('loginBox').style.display = isReg ? 'none' : 'block';
+            document.getElementById('registerBox').style.display = isReg ? 'block' : 'none';
+
+            let tabLogin = document.getElementById('tabLoginBtn');
+            let tabReg = document.getElementById('tabRegisterBtn');
+            if (tabLogin && tabReg) {
+                tabLogin.classList.toggle('active', !isReg);
+                tabLogin.setAttribute('aria-selected', String(!isReg));
+                tabReg.classList.toggle('active', isReg);
+                tabReg.setAttribute('aria-selected', String(isReg));
+            }
+        }
+
+        function toggleResetPanel() {
+            clearStatus();
+            let panel = document.getElementById('resetPanel');
+            panel.classList.toggle('hidden');
+            let currentPhone = document.getElementById('lPhone').value.trim();
+            if (currentPhone.startsWith('01')) {
+                document.getElementById('cpPhone').value = currentPhone;
+                document.getElementById('fpPhone').value = currentPhone;
+            }
+        }
+
+        function selectResetMode(mode) {
+            clearStatus();
+            document.getElementById('btnChoiceRemember').classList.toggle('active', mode === 'remember');
+            document.getElementById('btnChoiceForgot').classList.toggle('active', mode === 'forgot');
+            document.getElementById('rememberPassForm').classList.toggle('hidden', mode !== 'remember');
+            document.getElementById('forgotPassForm').classList.toggle('hidden', mode !== 'forgot');
+        }
+
+        async function submitDirectChange() {
+            clearStatus();
+            let phone = document.getElementById('cpPhone').value.trim();
+            let old_code = document.getElementById('cpOldCode').value;
+            let new_code = document.getElementById('cpNewCode').value;
+
+            if (!phone || !old_code || !new_code) {
+                return showStatus("يرجى إدخال رقم الهاتف وكلمة السر القديمة والجديدة.");
+            }
+            if (new_code.length < 6) {
+                return showStatus("كلمة السر الجديدة يجب أن تكون 6 أحرف أو أرقام على الأقل.");
+            }
+
+            let btn = document.getElementById('btnDirectChange');
+            btn.disabled = true;
+            try {
+                let res = await fetch('/auth/change_password_direct', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone, old_password: old_code, new_password: new_code })
+                });
+                let data = await res.json().catch(() => ({}));
+                if (res.ok) {
+                    showStatus(data.message || "تم تغيير كلمة السر بنجاح! يمكنك الدخول الآن.", 'success');
+                    document.getElementById('resetPanel').classList.add('hidden');
+                    document.getElementById('lPhone').value = phone;
+                    document.getElementById('lCode').value = '';
+                    document.getElementById('cpOldCode').value = '';
+                    document.getElementById('cpNewCode').value = '';
+                } else {
+                    showStatus(data.detail || "رقم الهاتف أو كلمة السر القديمة غير صحيحة.");
+                }
+            } catch (e) {
+                showStatus("تعذر الاتصال بالسيرفر، تأكد من تشغيل المنصة.");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function submitForgotToAdmin() {
+            clearStatus();
+            let phone = document.getElementById('fpPhone').value.trim();
+            let phoneRegex = /^01[0125][0-9]{8}$/;
+            if (!phoneRegex.test(phone)) {
+                return showStatus("يرجى إدخال رقم هاتف صحيح مكون من 11 رقماً.");
+            }
+
+            let btn = document.getElementById('btnSendAdminReset');
+            btn.disabled = true;
+            try {
+                let res = await fetch('/auth/forgot_password_request', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone })
+                });
+                let data = await res.json().catch(() => ({}));
+                if (res.ok) {
+                    showStatus(data.message || "تم إرسال طلبك للأدمن بنجاح، وسيتم تغيير كلمة السر لك قريباً.", 'success');
+                    document.getElementById('resetPanel').classList.add('hidden');
+                } else {
+                    showStatus(data.detail || "رقم الهاتف غير مسجل في المنصة.");
+                }
+            } catch (e) {
+                showStatus("تعذر الاتصال بالسيرفر، تأكد من تشغيل المنصة.");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function register() {
+            clearStatus();
+            let phoneRegex = /^01[0125][0-9]{8}$/;
+            let fullName = document.getElementById('rName').value.trim();
+            let phone = document.getElementById('rPhone').value.trim();
+            let code = document.getElementById('rCode').value;
+            let parentPhone = document.getElementById('rParent').value.trim();
+            let email = document.getElementById('rEmail').value.trim();
+
+            if (!fullName || fullName.length < 3) return showStatus("يرجى كتابة الاسم الرباعي بشكل صحيح!");
+            if (!phoneRegex.test(phone)) return showStatus("رقم هاتف الطالب غير صحيح (يجب أن يبدأ بـ 010 أو 011 أو 012 أو 015 ومكون من 11 رقماً).");
+            if (!code || code.length < 6) return showStatus("الرقم السري يجب أن يكون 6 أحرف أو أرقام على الأقل.");
+            if (parentPhone && !phoneRegex.test(parentPhone)) return showStatus("رقم هاتف ولي الأمر غير صحيح!");
+
+            let fd = {
+                full_name: fullName,
+                phone: phone,
+                custom_code: code,
+                parent_phone: parentPhone,
+                email: email || null,
+                grade: document.getElementById('rGrade').value,
+                account_type: document.getElementById('rType').value
+            };
+
+            let btn = document.getElementById('regSubmitBtn');
+            btn.disabled = true;
+            try {
+                let r = await fetch('/register/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fd) });
+                let d = await r.json();
+                if (r.ok) {
+                    toggleAuth('login');
+                    showStatus(d.message || "تم تسجيل الحساب بنجاح! في انتظار تفعيل الإدارة.", 'success');
+                } else {
+                    showStatus(d.detail || "تعذر إنشاء الحساب");
+                }
+            } catch (e) {
+                showStatus("تعذر الاتصال بالسيرفر، تأكد من تشغيل المنصة.");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function unifiedLogin() {
+            clearStatus();
+            let phoneOrUser = document.getElementById('lPhone').value.trim();
+            let passOrCode = document.getElementById('lCode').value;
+            if (!phoneOrUser || !passOrCode) return showStatus("يرجى إدخال البيانات");
+
+            let btn = document.getElementById('loginSubmitBtn');
+            btn.disabled = true;
+            try {
+                if (!phoneOrUser.startsWith("01") || phoneOrUser.length !== 11) {
+                    let fd = new URLSearchParams();
+                    fd.append('username', phoneOrUser);
+                    fd.append('password', passOrCode);
+                    let r = await fetch('/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd });
+                   if (r.ok) {
+                        let d = await r.json();
+                        localStorage.setItem("albahlas_admin_token", d.access_token);
+                        const redirRes = await fetch("/auth/admin-portal-redirect", {
+                            headers: { "Authorization": `Bearer ${d.access_token}` }
+                        });
+                        if (redirRes.ok) {
+                            const redirData = await redirRes.json();
+                            if (redirData.redirect_url) {
+                                window.location.href = redirData.redirect_url;
+                                return;
+                            }
+                        }
+                        showStatus("تعذر فتح لوحة الإدارة، تأكد من إعدادات المسار");
+                        return;
+                    }
+                }
+
+                let r = await fetch('/login/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: phoneOrUser, custom_code: passOrCode }) });
+                let d = await r.json();
+                if (r.ok) {
+                    localStorage.setItem("albahlas_user", JSON.stringify(d));
+                    localStorage.setItem("albahlas_token", d.access_token);
+                    window.location.href = "/student";
+                } else {
+                    showStatus(d.detail || "بيانات الدخول غير صحيحة");
+                }
+            } catch (e) {
+                showStatus("تعذر الاتصال بالسيرفر، حاول مرة أخرى.");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

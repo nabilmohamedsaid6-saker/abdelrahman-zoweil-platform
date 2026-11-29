@@ -1,0 +1,20 @@
+﻿@"
+*.db
+*.sqlite
+*.sqlite3
+.env
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+"@ | Out-File -FilePath .gitignore -Encoding utf8
+backups/
+uploads/
+*test_results.json

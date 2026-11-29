@@ -1,0 +1,16 @@
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backups/
+uploads/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.git/
+test_*.py
+test_results.json
